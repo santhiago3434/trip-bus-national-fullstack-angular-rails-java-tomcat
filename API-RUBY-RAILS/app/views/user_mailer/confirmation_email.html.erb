@@ -1,0 +1,20 @@
+<p style="text-align:center; margin-bottom:16px;">
+  <img src="<%= attachments['trip-bus-logo.png'].url %>" alt="Trip Bus National" width="260" style="max-width:260px;">
+</p>
+
+<h1>Confirme sua conta ✅</h1>
+<p>Olá, <strong><%= @user.name %></strong>! Falta só um passo para ativar sua conta na <strong>Trip Bus National</strong>.</p>
+
+<p style="text-align:center; margin:24px 0;">
+  <a href="<%= @confirm_url %>"
+     style="background:#8B2E2E; color:#fff; padding:12px 24px; border-radius:8px; text-decoration:none; font-weight:bold;">
+    Confirmar minha conta
+  </a>
+</p>
+
+<p style="font-size:13px; color:#555;">Se o botão não funcionar, copie e cole este link no navegador:</p>
+<p style="font-size:13px; color:#555; word-break:break-all;"><%= @confirm_url %></p>
+
+<hr>
+<p style="font-size:12px; color:#888;">Se você não criou esta conta, ignore este e-mail.</p>
+<p><em>Equipe Trip Bus National</em></p>

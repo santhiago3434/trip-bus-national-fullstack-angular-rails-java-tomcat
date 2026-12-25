@@ -1,0 +1,22 @@
+<h1>Reserva de hotel confirmada! 🏨</h1>
+<p>Olá, <strong><%= @reserva.hospede %></strong>! Sua reserva foi confirmada com sucesso.</p>
+
+<hr>
+
+<p><strong>Detalhes da reserva:</strong></p>
+<ul>
+  <li>Código: <strong><%= @reserva.codigo %></strong></li>
+  <li>Hotel: <strong><%= @hotel.name %></strong> — <%= @hotel.city %></li>
+  <li>Check-in: <%= @reserva.check_in.respond_to?(:strftime) ? @reserva.check_in.strftime('%d/%m/%Y') : @reserva.check_in %></li>
+  <li>Check-out: <%= @reserva.check_out.respond_to?(:strftime) ? @reserva.check_out.strftime('%d/%m/%Y') : @reserva.check_out %></li>
+  <li>Noites: <%= @reserva.noites %></li>
+  <li>Tipo de quarto: <%= @reserva.tipo_quarto %></li>
+  <li>Hóspedes: <%= @reserva.num_hospedes %></li>
+  <li>Valor total: R$ <%= format('%.2f', @reserva.valor.to_f) %></li>
+</ul>
+
+<p>Você pode acompanhar suas reservas no site da <strong>Trip Bus National</strong>.</p>
+
+<p>Boa estadia! 🌴</p>
+
+<p><em>Trip Bus National</em></p>

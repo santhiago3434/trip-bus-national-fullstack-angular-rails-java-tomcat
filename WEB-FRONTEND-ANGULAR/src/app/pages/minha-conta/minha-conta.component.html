@@ -1,0 +1,70 @@
+<section class="conta-praia min-h-screen flex items-start justify-center px-4 py-16">
+  <div class="conta-card w-full max-w-2xl p-8 md:p-10 rounded-2xl shadow-2xl">
+
+    <div class="flex items-center gap-4 mb-8">
+      <i class="fa-solid fa-circle-user text-6xl text-yellow-400"></i>
+      <div>
+        <h2 class="text-3xl font-black uppercase tracking-tighter text-white">Personal Data</h2>
+        <p class="text-yellow-300 font-semibold">My Trip Bus Account</p>
+      </div>
+    </div>
+
+    <form (ngSubmit)="save()" #f="ngForm" class="flex flex-col gap-4">
+
+      <div class="dado-item">
+        <label for="name" class="dado-label">Name</label>
+        <input id="name" type="text" name="name" [(ngModel)]="name" required minlength="2" class="dado-input" />
+      </div>
+
+      <div class="dado-item">
+        <label for="email" class="dado-label">Email</label>
+        <input id="email" type="email" name="email" [(ngModel)]="email" required email class="dado-input" />
+      </div>
+
+      <p *ngIf="successMessage" class="msg-sucesso">{{ successMessage }}</p>
+      <p *ngIf="errorMessage" class="msg-erro">{{ errorMessage }}</p>
+
+      <button type="submit" class="btn-salvar-tropical" [disabled]="f.invalid || isSaving">
+        {{ isSaving ? 'SAVING...' : 'SAVE CHANGES' }}
+      </button>
+    </form>
+
+    <!-- ⭐ Divisor + Troca de senha (logado) -->
+    <div class="mt-10 pt-8 border-t border-white/10">
+      <div class="flex items-center gap-3 mb-6">
+        <i class="fa-solid fa-lock text-4xl text-yellow-400"></i>
+        <div>
+          <h3 class="text-2xl font-black uppercase tracking-tighter text-white">Change Password</h3>
+          <p class="text-yellow-300 font-semibold text-sm">Confirme a senha atual para trocar</p>
+        </div>
+      </div>
+
+      <form (ngSubmit)="changePassword()" #pf="ngForm" class="flex flex-col gap-4">
+        <div class="dado-item">
+          <label for="currentPassword" class="dado-label">Senha atual</label>
+          <input id="currentPassword" type="password" name="currentPassword" [(ngModel)]="currentPassword" required class="dado-input" />
+        </div>
+        <div class="dado-item">
+          <label for="newPassword" class="dado-label">Nova senha</label>
+          <input id="newPassword" type="password" name="newPassword" [(ngModel)]="newPassword" required minlength="8" class="dado-input" />
+        </div>
+        <div class="dado-item">
+          <label for="confirmPassword" class="dado-label">Confirmar nova senha</label>
+          <input id="confirmPassword" type="password" name="confirmPassword" [(ngModel)]="confirmPassword" required class="dado-input" />
+        </div>
+
+        <p *ngIf="pwdSuccess" class="msg-sucesso">{{ pwdSuccess }}</p>
+        <p *ngIf="pwdError" class="msg-erro">{{ pwdError }}</p>
+
+        <button type="submit" class="btn-salvar-tropical" [disabled]="pf.invalid || isChangingPassword">
+          {{ isChangingPassword ? 'ALTERANDO...' : 'ALTERAR SENHA' }}
+        </button>
+      </form>
+    </div>
+
+    <a routerLink="/home"
+      class="block text-center text-white/80 hover:text-yellow-300 font-semibold mt-6 transition-colors">
+      ← Back to home
+    </a>
+  </div>
+</section>
